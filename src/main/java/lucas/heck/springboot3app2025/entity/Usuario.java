@@ -41,6 +41,9 @@ public class Usuario {
     inverseJoinColumns = {@JoinColumn(name = "aut_id")})
     private List<Autorizacao> autorizacoes;
 
+    @OneToMany(mappedBy = "usuario", fetch = jakarta.persistence.FetchType.LAZY)
+    private List<Trabalho> trabalhos;
+
     public Usuario() {}
 
     public Usuario(String nome, String senha) {
