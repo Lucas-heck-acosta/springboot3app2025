@@ -1,5 +1,7 @@
 package lucas.heck.springboot3app2025.entity;
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
@@ -7,6 +9,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -24,6 +30,16 @@ public class Usuario {
     @Column(name = "usr_senha")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senha;
+
+    @OneToMany(mappedBy = "usuario", fetch = jakarta.persistence.FetchType.LAZY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private List<Anotacao> anotacoes;
+
+    @ManyToMany
+    @JoinTable(name = "uau_usuario_autorizacao",
+    joinColumns = {@JoinColumn(name = "usr_id")},
+    inverseJoinColumns = {@JoinColumn(name = "aut_id")})
+    private List<Autorizacao> autorizacoes;
 
     public Usuario() {}
 
@@ -55,5 +71,20 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public List<Anotacao> getAnotacoes() {
+        return anotacoes;
+    }
+
+    public void setAnotacoes(List<Anotacao> anotacoes) {
+        this.anotacoes = anotacoes;
+    }
+
+    public List<Autorizacao> getAutorizacoes() {
+        return autorizacoes;
+    }
+    public void setAutorizacoes(List<Autorizacao> autorizacoes) {
+        this.autorizacoes = autorizacoes;
     }
 }
