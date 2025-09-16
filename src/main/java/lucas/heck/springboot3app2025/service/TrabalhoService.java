@@ -1,5 +1,6 @@
 package lucas.heck.springboot3app2025.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -22,19 +23,23 @@ public class TrabalhoService implements ITrabalhoService {
         if (trabalho == null || trabalho.getTitulo() == null || trabalho.getUsuario() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Título e usuário são obrigatórios");
         }
+        if (trabalho.getDataHoraEntrega() == null) {
+            trabalho.setDataHoraEntrega(LocalDateTime.now());
+        }
         return trabalhoRepository.save(trabalho);
     }
 
     @Override
     public List<Trabalho> buscarTodos() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'buscarTodos'");
+        return trabalhoRepository.findAll();
     }
 
     @Override
     public List<Trabalho> buscarPorUsuarioeETitulo(String nomeUsuario, String titulo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'buscarPorUsuarioeETitulo'");
+        if (nomeUsuario == null || nomeUsuario.isBlank() || titulo == null || titulo.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome do usuário e título são obrigatórios");
+        }
+        return trabalhoRepository.buscarPorUsuarioeETitulo(nomeUsuario, titulo);
     }
     
 }
